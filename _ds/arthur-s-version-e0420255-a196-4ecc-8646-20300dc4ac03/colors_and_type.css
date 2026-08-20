@@ -1,0 +1,201 @@
+/* ============================================================
+   Wigiwama Design System — colors & type tokens
+   Source: Wigiwama Brand Guide (asketic, 2024)
+   ============================================================ */
+
+/* ---- FONT FACE (DM Sans, official variable TTF) ---- */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 100 1000;        /* covers the full wght axis */
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('fonts/DMSans-VariableFont_opsz_wght.ttf') format('truetype-variations'),
+       url('fonts/DMSans-VariableFont_opsz_wght.ttf') format('truetype');
+}
+
+:root {
+  /* ============================================================
+     COLOR TOKENS
+     Wigiwama palette is intentionally small: warm neutrals + one
+     vibrant apricot accent. Whitespace is the hero.
+     ============================================================ */
+
+  /* — Base / neutral — */
+  --wgw-white:          #FFFFFF;                  /* Pure white         */
+  --wgw-paper:          #F2F0EA;                  /* Pantone 9100 C — warm off-white, the dominant surface */
+  --wgw-light-beige:    #F7CB29;  /* see note */  /* — overridden below; placeholder so token shows up */
+  --wgw-dark-gray:      #2B2B2B;                  /* Pantone Neutral Black C — primary ink */
+  --wgw-black:          #000000;                  /* Reserved for max-contrast wordmark / icons */
+
+  /* — Accent — */
+  --wgw-amber:          #E78C00;                  /* Pantone 144 C — primary apricot/amber accent */
+  --wgw-amber-deep:     #942B0B;                  /* Pantone 484 C — deep brick, accent on light backgrounds */
+  --wgw-mustard:        #F7CB29;                  /* Pantone 123 C — secondary highlight on dark backgrounds */
+
+  /* — Re-defining light-beige to its real value (the brand book lists it
+     in the four-swatch panel; visually this is paper). We keep both names
+     because the brand book differentiates "Light Beige" (the swatch label)
+     from "Paper" (the Pantone 9100 C value used everywhere). They are the
+     same colour in practice. — */
+  --wgw-light-beige:    #F2F0EA;
+
+  /* — Semantic surface tokens — */
+  --wgw-bg:             var(--wgw-paper);         /* Default page background */
+  --wgw-bg-white:       var(--wgw-white);         /* Product cards / cutouts */
+  --wgw-surface-warm:   #EFEAE0;                  /* Slightly deeper than paper, for inset blocks */
+  --wgw-surface-dark:   var(--wgw-dark-gray);     /* Dark blocks, photo overlays */
+
+  --wgw-ink:            var(--wgw-dark-gray);     /* Primary text on light */
+  --wgw-ink-muted:      #6B6B6B;                  /* Secondary text on light */
+  --wgw-ink-faint:      #A8A6A1;                  /* Captions, meta */
+  --wgw-ink-on-dark:    var(--wgw-paper);         /* Body text on dark surfaces */
+  --wgw-ink-inverse:    var(--wgw-white);         /* Headlines on dark surfaces, ON colored surfaces */
+
+  --wgw-border:         #E4E0D6;                  /* Hairline dividers on paper */
+  --wgw-border-strong:  #2B2B2B;                  /* Outlined buttons, frames */
+
+  /* — Status (kept minimal — Wigiwama doesn't really have a status palette;
+     these are reasonable extensions in the brand spirit, do not invent more.) — */
+  --wgw-rating-star:    #E78C00;                  /* Same as amber accent */
+
+  /* ============================================================
+     TYPOGRAPHY TOKENS
+     One typeface (DM Sans), one color per text block, hierarchy
+     through size only — never weight or italics.
+     Scale: Major Third (1.25). Brand uses 2.44× ratio between
+     body and primary headline.
+     ============================================================ */
+
+  --wgw-font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system,
+                   'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --wgw-font: var(--wgw-font-sans);
+
+  /* Scale (px, Major Third = 1.25) */
+  --wgw-fs-xs:    10.24px; /* 0.64rem — micro caption           */
+  --wgw-fs-sm:    12.40px; /* 0.78rem — small / meta            */
+  --wgw-fs-base:  16.00px; /* 1.00rem — p                        */
+  --wgw-fs-h6:    20.00px; /* 1.25rem                           */
+  --wgw-fs-h5:    25.00px; /* 1.56rem                           */
+  --wgw-fs-h4:    31.25px; /* 1.95rem                           */
+  --wgw-fs-h3:    39.06px; /* 2.44rem  ← canonical h1 ratio     */
+  --wgw-fs-h2:    48.83px; /* 3.05rem                           */
+  --wgw-fs-h1:    61.04px; /* 3.82rem                           */
+  --wgw-fs-display: 96px;  /* Editorial / hero, not in brand book — use sparingly */
+
+  /* Line-height: 110% for titles, 130% for body, 0% tracking everywhere. */
+  --wgw-lh-title: 1.10; /* @kind font */
+  --wgw-lh-body:  1.30; /* @kind font */
+  --wgw-lh-snug:  1.20; /* @kind font */
+  --wgw-tracking: 0em;
+  --wgw-tracking-eyebrow: 0.08em; /* For uppercase eyebrow / "READ THE STORY" buttons */
+
+  /* Weights — brand uses Regular almost exclusively. Medium reserved
+     for the wordmark and a few buttons. NEVER bold-for-emphasis. */
+  --wgw-fw-regular: 400; /* @kind font */
+  --wgw-fw-medium:  500; /* @kind font */
+  --wgw-fw-bold:    700; /* @kind font */
+
+  /* ============================================================
+     SPACING — based on 4 / 8 px increments
+     ============================================================ */
+  --wgw-space-1:   4px;
+  --wgw-space-2:   8px;
+  --wgw-space-3:   12px;
+  --wgw-space-4:   16px;
+  --wgw-space-5:   24px;
+  --wgw-space-6:   32px;
+  --wgw-space-7:   48px;
+  --wgw-space-8:   64px;
+  --wgw-space-9:   96px;
+  --wgw-space-10:  128px;
+
+  /* ============================================================
+     RADII — "just slightly rounded to maintain a cozy and delicate feel"
+     ============================================================ */
+  --wgw-radius-xs:   4px;
+  --wgw-radius-sm:   8px;   /* Default cards, inputs */
+  --wgw-radius-md:   12px;  /* Image cards, product tiles */
+  --wgw-radius-lg:   20px;  /* Large hero rectangles */
+  --wgw-radius-pill: 999px; /* Pill buttons (rare — outline rectangles are preferred) */
+
+  /* ============================================================
+     ELEVATION
+     Brand is mostly flat. Shadows are diffuse, warm-tinted, used
+     sparingly on floating product cards and modals only.
+     ============================================================ */
+  --wgw-shadow-xs: 0 1px 2px rgba(43, 43, 43, 0.04);
+  --wgw-shadow-sm: 0 4px 14px rgba(43, 43, 43, 0.06);
+  --wgw-shadow-md: 0 18px 40px -12px rgba(43, 43, 43, 0.12);
+  --wgw-shadow-lg: 0 40px 80px -20px rgba(43, 43, 43, 0.18);
+
+  /* ============================================================
+     MOTION
+     Subtle, calm. No bounces. Long-ish durations on hover-fade.
+     ============================================================ */
+  --wgw-ease:        cubic-bezier(0.22, 0.61, 0.36, 1); /* @kind other */
+  --wgw-ease-in:     cubic-bezier(0.55, 0.06, 0.68, 0.19); /* @kind other */
+  --wgw-dur-fast:    160ms; /* @kind other */
+  --wgw-dur-base:    260ms; /* @kind other */
+  --wgw-dur-slow:    480ms; /* @kind other */
+
+  /* ============================================================
+     LAYOUT
+     ============================================================ */
+  --wgw-content-max:  1440px; /* @kind spacing */
+  --wgw-gutter:       max(24px, 5vw); /* @kind spacing */
+}
+
+/* ============================================================
+   SEMANTIC ELEMENT DEFAULTS
+   Wire base elements to tokens so the visual default of any
+   page that imports this CSS is already on-brand.
+   ============================================================ */
+
+html, body {
+  background: var(--wgw-bg);
+  color: var(--wgw-ink);
+  font-family: var(--wgw-font);
+  font-size: var(--wgw-fs-base);
+  line-height: var(--wgw-lh-body);
+  letter-spacing: var(--wgw-tracking);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--wgw-font);
+  font-weight: var(--wgw-fw-regular);
+  line-height: var(--wgw-lh-title);
+  letter-spacing: var(--wgw-tracking);
+  margin: 0;
+  color: inherit;
+  text-wrap: balance;
+}
+h1 { font-size: var(--wgw-fs-h1); }
+h2 { font-size: var(--wgw-fs-h2); }
+h3 { font-size: var(--wgw-fs-h3); }
+h4 { font-size: var(--wgw-fs-h4); }
+h5 { font-size: var(--wgw-fs-h5); }
+h6 { font-size: var(--wgw-fs-h6); }
+p  { font-size: var(--wgw-fs-base); line-height: var(--wgw-lh-body); margin: 0; text-wrap: pretty; }
+small { font-size: var(--wgw-fs-sm); }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--wgw-dur-base) var(--wgw-ease);
+}
+a:hover { opacity: 0.62; }
+
+button { font-family: inherit; }
+
+/* The Wigiwama "eyebrow" — used above large titles and as
+   action labels ("READ THE STORY"). Uppercase, tracked, small. */
+.wgw-eyebrow {
+  font-size: var(--wgw-fs-sm);
+  letter-spacing: var(--wgw-tracking-eyebrow);
+  text-transform: uppercase;
+  color: inherit;
+}

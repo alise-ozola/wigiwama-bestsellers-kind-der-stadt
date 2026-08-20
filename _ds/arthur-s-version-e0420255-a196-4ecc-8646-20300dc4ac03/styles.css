@@ -1,0 +1,6 @@
+/* ============================================================
+   Wigiwama Design System — global CSS entry point.
+   Consumers link THIS file. It only @imports the token /
+   font-face closure so the compiler can ship every dependency.
+   ============================================================ */
+@import url("colors_and_type.css");

@@ -1,0 +1,194 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "ui_kits/website/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:DM Sans))/i]",
+        "message": "Font not provided by the design system. Available: DM Sans."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {},
+    "tokens": [
+      "--wgw-amber",
+      "--wgw-amber-deep",
+      "--wgw-bg",
+      "--wgw-bg-white",
+      "--wgw-black",
+      "--wgw-border",
+      "--wgw-border-strong",
+      "--wgw-content-max",
+      "--wgw-dark-gray",
+      "--wgw-dur-base",
+      "--wgw-dur-fast",
+      "--wgw-dur-slow",
+      "--wgw-ease",
+      "--wgw-ease-in",
+      "--wgw-font",
+      "--wgw-font-sans",
+      "--wgw-fs-base",
+      "--wgw-fs-display",
+      "--wgw-fs-h1",
+      "--wgw-fs-h2",
+      "--wgw-fs-h3",
+      "--wgw-fs-h4",
+      "--wgw-fs-h5",
+      "--wgw-fs-h6",
+      "--wgw-fs-sm",
+      "--wgw-fs-xs",
+      "--wgw-fw-bold",
+      "--wgw-fw-medium",
+      "--wgw-fw-regular",
+      "--wgw-gutter",
+      "--wgw-ink",
+      "--wgw-ink-faint",
+      "--wgw-ink-inverse",
+      "--wgw-ink-muted",
+      "--wgw-ink-on-dark",
+      "--wgw-lh-body",
+      "--wgw-lh-snug",
+      "--wgw-lh-title",
+      "--wgw-light-beige",
+      "--wgw-mustard",
+      "--wgw-paper",
+      "--wgw-radius-lg",
+      "--wgw-radius-md",
+      "--wgw-radius-pill",
+      "--wgw-radius-sm",
+      "--wgw-radius-xs",
+      "--wgw-rating-star",
+      "--wgw-shadow-lg",
+      "--wgw-shadow-md",
+      "--wgw-shadow-sm",
+      "--wgw-shadow-xs",
+      "--wgw-space-1",
+      "--wgw-space-10",
+      "--wgw-space-2",
+      "--wgw-space-3",
+      "--wgw-space-4",
+      "--wgw-space-5",
+      "--wgw-space-6",
+      "--wgw-space-7",
+      "--wgw-space-8",
+      "--wgw-space-9",
+      "--wgw-surface-dark",
+      "--wgw-surface-warm",
+      "--wgw-tracking",
+      "--wgw-tracking-eyebrow",
+      "--wgw-white"
+    ],
+    "tokenKinds": {
+      "--wgw-white": "color",
+      "--wgw-paper": "color",
+      "--wgw-light-beige": "color",
+      "--wgw-dark-gray": "color",
+      "--wgw-black": "color",
+      "--wgw-amber": "color",
+      "--wgw-amber-deep": "color",
+      "--wgw-mustard": "color",
+      "--wgw-bg": "color",
+      "--wgw-bg-white": "color",
+      "--wgw-surface-warm": "color",
+      "--wgw-surface-dark": "color",
+      "--wgw-ink": "color",
+      "--wgw-ink-muted": "color",
+      "--wgw-ink-faint": "color",
+      "--wgw-ink-on-dark": "color",
+      "--wgw-ink-inverse": "color",
+      "--wgw-border": "color",
+      "--wgw-border-strong": "color",
+      "--wgw-rating-star": "color",
+      "--wgw-font-sans": "font",
+      "--wgw-font": "font",
+      "--wgw-fs-xs": "spacing",
+      "--wgw-fs-sm": "spacing",
+      "--wgw-fs-base": "spacing",
+      "--wgw-fs-h6": "spacing",
+      "--wgw-fs-h5": "spacing",
+      "--wgw-fs-h4": "spacing",
+      "--wgw-fs-h3": "spacing",
+      "--wgw-fs-h2": "spacing",
+      "--wgw-fs-h1": "spacing",
+      "--wgw-fs-display": "spacing",
+      "--wgw-lh-title": "font",
+      "--wgw-lh-body": "font",
+      "--wgw-lh-snug": "font",
+      "--wgw-tracking": "font",
+      "--wgw-tracking-eyebrow": "font",
+      "--wgw-fw-regular": "font",
+      "--wgw-fw-medium": "font",
+      "--wgw-fw-bold": "font",
+      "--wgw-space-1": "spacing",
+      "--wgw-space-2": "spacing",
+      "--wgw-space-3": "spacing",
+      "--wgw-space-4": "spacing",
+      "--wgw-space-5": "spacing",
+      "--wgw-space-6": "spacing",
+      "--wgw-space-7": "spacing",
+      "--wgw-space-8": "spacing",
+      "--wgw-space-9": "spacing",
+      "--wgw-space-10": "spacing",
+      "--wgw-radius-xs": "radius",
+      "--wgw-radius-sm": "radius",
+      "--wgw-radius-md": "radius",
+      "--wgw-radius-lg": "radius",
+      "--wgw-radius-pill": "radius",
+      "--wgw-shadow-xs": "shadow",
+      "--wgw-shadow-sm": "shadow",
+      "--wgw-shadow-md": "shadow",
+      "--wgw-shadow-lg": "shadow",
+      "--wgw-ease": "other",
+      "--wgw-ease-in": "other",
+      "--wgw-dur-fast": "other",
+      "--wgw-dur-base": "other",
+      "--wgw-dur-slow": "other",
+      "--wgw-content-max": "spacing",
+      "--wgw-gutter": "spacing"
+    },
+    "fontFamilies": [
+      "DM Sans"
+    ]
+  }
+}

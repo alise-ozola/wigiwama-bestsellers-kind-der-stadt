@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/arthur-s-version-e0420255-a196-4ecc-8646-20300dc4ac03/colors_and_type.css">
+<link rel="stylesheet" href="_ds/arthur-s-version-e0420255-a196-4ecc-8646-20300dc4ac03/styles.css">
+<script src="_ds/arthur-s-version-e0420255-a196-4ecc-8646-20300dc4ac03/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: var(--wgw-paper); }
+  a { color: var(--wgw-dark-gray); }
+  a:hover { opacity: 0.62; }
+</style>
+</helmet>
+
+<div style="background: var(--wgw-paper); color: var(--wgw-dark-gray); font-family: var(--wgw-font); min-height: 100vh; padding: 0 max(24px, 5vw) 96px;">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1440px; margin: 0 auto; padding: 28px 0;">
+    <span style="display: flex; align-items: center; gap: 20px;">
+      <img src="assets/wordmark-black.png" alt="Wigiwama" style="height: 26px; width: auto; display: block;">
+      <span style="font-size: var(--wgw-fs-base); color: var(--wgw-ink-faint);">×</span>
+      <img src="assets/kind-der-stadt.png" alt="Kind Der Stadt" style="height: 17px; width: auto; display: block;">
+    </span>
+    <span class="wgw-eyebrow" style="color: var(--wgw-ink-muted);">Prepared for {{ partnerName }}</span>
+  </header>
+
+  <section style="max-width: 1440px; margin: 0 auto; border-radius: var(--wgw-radius-lg); overflow: hidden; position: relative; background: var(--wgw-surface-warm);">
+    <img src="assets/hero.jpg" alt="Beanbag chairs in a cream interior" style="display: block; width: 100%; height: 480px; object-fit: cover;">
+    <div style="position: absolute; inset: auto 0 0 0; height: 320px; background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0));"></div>
+    <div style="position: absolute; inset: auto auto 48px 48px; color: var(--wgw-white);">
+      <span class="wgw-eyebrow" style="display: block; margin-bottom: 20px;">Bestsellers &amp; Colour Ranking</span>
+      <h1 style="font-size: var(--wgw-fs-h1); line-height: var(--wgw-lh-title);">
+        <span style="display: block;">Pick your favourite</span>
+        <span style="display: block;">Home Essentials</span>
+      </h1>
+    </div>
+  </section>
+
+  <section style="max-width: 1440px; margin: 0 auto; padding: 72px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; align-items: start;">
+    <div>
+      <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">About Wigiwama</span>
+      <h2 style="font-size: var(--wgw-fs-h2); font-weight: 500; line-height: var(--wgw-lh-title); margin-top: 14px;">
+        <span style="display: block;">Good taste starts</span>
+        <span style="display: block;">in childhood</span>
+      </h2>
+    </div>
+    <div>
+      <p style="font-size: var(--wgw-fs-h6); line-height: var(--wgw-lh-body); max-width: 54ch;">Good taste is more than an eye for beautiful things — it is a way of thinking that shapes how we perceive the world. We believe cultivating it starts in childhood.</p>
+      <p style="margin-top: 20px; color: var(--wgw-ink-muted); max-width: 54ch;">Our mission has been clear from the start: to create children's furniture that brings beauty, play, and purpose into the home, and to help families shape spaces where kids can grow, dream, and develop their own sense of style.</p>
+      <p style="margin-top: 24px; font-size: var(--wgw-fs-sm); color: var(--wgw-ink-faint); max-width: 54ch;">The Kid's Collection is ranked by sales over a continuous trailing 12 months, and within each product colours are ranked the same way. The Teen's Collection is shown separately and unranked — it has only been live a month. Select a product to see its colours.</p>
+    </div>
+  </section>
+
+  <section style="max-width: 1440px; margin: 0 auto; padding: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px; align-items: start;">
+
+    <div style="background: var(--wgw-white); border-radius: var(--wgw-radius-md); padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 18px 12px; border-bottom: 1px solid var(--wgw-border);">
+        <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">Teen's Collection</span>
+        <span style="font-size: var(--wgw-fs-xs); letter-spacing: var(--wgw-tracking-eyebrow); text-transform: uppercase; color: var(--wgw-amber-deep);">New</span>
+      </div>
+      <div style="display: flex; flex-direction: column;">
+        <sc-for list="{{ teenProducts }}" as="p" hint-placeholder-count="2">
+          <button type="button" onClick="{{ p.select }}" style="all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 16px; padding: 14px 18px; border-radius: var(--wgw-radius-sm); background: {{ p.bg }}; color: {{ p.fg }}; transition: background 260ms cubic-bezier(0.22,0.61,0.36,1);">
+            <span style="font-size: var(--wgw-fs-sm); color: {{ p.metaFg }};">{{ p.rankLabel }}</span>
+            <span style="font-size: var(--wgw-fs-h6);">{{ p.name }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <p style="margin: 4px 18px 8px; font-size: var(--wgw-fs-sm); color: var(--wgw-ink-faint); max-width: 44ch;">Live for one month, so not yet ranked - where these land is still open.</p>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 18px 12px; border-top: 1px solid var(--wgw-border); border-bottom: 1px solid var(--wgw-border);">
+        <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">Kid's Collection</span>
+        <span style="font-size: var(--wgw-fs-sm); color: var(--wgw-ink-faint);">Ranked by sales</span>
+      </div>
+      <div style="display: flex; flex-direction: column;">
+        <sc-for list="{{ kidProducts }}" as="p" hint-placeholder-count="12">
+          <button type="button" onClick="{{ p.select }}" style="all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 16px; padding: 14px 18px; border-radius: var(--wgw-radius-sm); background: {{ p.bg }}; color: {{ p.fg }}; transition: background 260ms cubic-bezier(0.22,0.61,0.36,1);">
+            <span style="font-size: var(--wgw-fs-sm); color: {{ p.metaFg }};">{{ p.rankLabel }}</span>
+            <span style="font-size: var(--wgw-fs-h6);">{{ p.name }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background: var(--wgw-white); border-radius: var(--wgw-radius-md); overflow: hidden;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px; padding: 32px; align-items: start;">
+        <div role="img" aria-label="{{ sel.name }}" style="width: 100%; height: 260px; border-radius: var(--wgw-radius-md); background-color: var(--wgw-surface-warm); background-image: {{ sel.photoUrl }}; background-size: cover; background-position: center;"></div>
+        <div style="padding-top: 4px;">
+          <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">{{ sel.rankLine }}</span>
+          <h3 style="font-size: var(--wgw-fs-h3); margin-top: 14px;">{{ sel.name }}</h3>
+          <p style="margin-top: 16px; color: var(--wgw-ink-muted); max-width: 40ch;">{{ sel.note }}</p>
+          <sc-if value="{{ hasPrice }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--wgw-border); display: flex; gap: 40px;">
+              <span style="display: grid; gap: 6px;">
+                <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">B2B</span>
+                <span style="font-size: var(--wgw-fs-h5);">{{ sel.b2b }}</span>
+              </span>
+              <span style="display: grid; gap: 6px;">
+                <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">RRP</span>
+                <span style="font-size: var(--wgw-fs-h5);">{{ sel.rrp }}</span>
+              </span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="padding: 0 32px 32px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--wgw-border);">
+          <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">Colours, best first</span>
+          <span style="font-size: var(--wgw-fs-sm); color: var(--wgw-ink-faint);">{{ sel.colourCount }}</span>
+        </div>
+        <sc-if value="{{ hasColours }}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0 32px;">
+            <sc-for list="{{ colours }}" as="c" hint-placeholder-count="9">
+              <div style="display: grid; grid-template-columns: 28px 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--wgw-border);">
+                <span style="font-size: var(--wgw-fs-sm); color: var(--wgw-ink-faint);">{{ c.rank }}</span>
+                <span style="width: 22px; height: 22px; border-radius: var(--wgw-radius-pill); background-color: {{ c.hex }}; background-image: {{ c.fabric }}; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px rgba(43,43,43,0.12);"></span>
+                <span style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0;">
+                  <span style="font-size: var(--wgw-fs-base); white-space: nowrap;">{{ c.name }}</span>
+                  <span style="font-size: var(--wgw-fs-xs); letter-spacing: var(--wgw-tracking-eyebrow); text-transform: uppercase; color: var(--wgw-amber-deep); white-space: nowrap;">{{ c.tag }}</span>
+                </span>
+                <span style="font-size: var(--wgw-fs-xs); color: var(--wgw-ink-faint); white-space: nowrap;">{{ c.priceNote }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noColours }}" hint-placeholder-val="{{ false }}">
+          <p style="padding: 22px 0 0; color: var(--wgw-ink-muted); max-width: 52ch;">Colour ranking for this product is not part of the current data set — it covers our 10 core seating products. We can share the full colour breakdown on request.</p>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1440px; margin: 96px auto 0; background: var(--wgw-surface-warm); border-radius: var(--wgw-radius-lg); padding: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 48px; align-items: start;">
+    <div>
+      <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">Seasonality</span>
+      <h2 style="font-size: var(--wgw-fs-h4); margin-top: 16px;">
+        <span style="display: block;">Colours that pull</span>
+        <span style="display: block;">toward autumn</span>
+      </h2>
+    </div>
+    <div>
+      <div style="display: flex; gap: 32px; flex-wrap: wrap;">
+        <span style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 22px; height: 22px; border-radius: var(--wgw-radius-pill); background: #EDD9D2 url('assets/f-marshmallow.jpg') center/cover; box-shadow: inset 0 0 0 1px rgba(43,43,43,0.12);"></span>
+          <span style="font-size: var(--wgw-fs-h6);">Marshmallow</span>
+        </span>
+        <span style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 22px; height: 22px; border-radius: var(--wgw-radius-pill); background: #8E5A3C url('assets/f-brown-sugar.jpg') center/cover; box-shadow: inset 0 0 0 1px rgba(43,43,43,0.12);"></span>
+          <span style="font-size: var(--wgw-fs-h6);">Brown Sugar</span>
+        </span>
+        <span style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 22px; height: 22px; border-radius: var(--wgw-radius-pill); background: #C97B6A url('assets/f-guava.jpg') center/cover; box-shadow: inset 0 0 0 1px rgba(43,43,43,0.12);"></span>
+          <span style="font-size: var(--wgw-fs-h6);">Guava</span>
+        </span>
+      </div>
+      <p style="margin-top: 28px; max-width: 66ch; color: var(--wgw-ink-muted);">Across colours, regardless of product, Marshmallow, Brown Sugar, and Guava show the strongest pull toward autumn and winter - each takes roughly half or more of its full-year sales in the Sep–Dec window alone.</p>
+      <p style="margin-top: 16px; max-width: 66ch; color: var(--wgw-ink-muted);">Toffee and Pink Mousse are the most evenly distributed across the year, and safest to keep visible year-round rather than treating as seasonal.</p>
+    </div>
+  </section>
+
+  <section style="max-width: 1440px; margin: 24px auto 0; background: var(--wgw-white); border-radius: var(--wgw-radius-lg);">
+    <button type="button" onClick="{{ toggleTerms }}" style="all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 40px 56px;">
+      <span>
+        <span class="wgw-eyebrow" style="display: block; color: var(--wgw-ink-faint);">Partner terms</span>
+        <span style="display: block; margin-top: 14px; font-size: var(--wgw-fs-h4);">Dropship Terms</span>
+      </span>
+      <span style="flex: none; width: 44px; height: 44px; border-radius: var(--wgw-radius-pill); box-shadow: inset 0 0 0 1px var(--wgw-border-strong); display: flex; align-items: center; justify-content: center; font-size: var(--wgw-fs-h6); transform: {{ termsRotate }}; transition: transform 260ms cubic-bezier(0.22,0.61,0.36,1);">+</span>
+    </button>
+    <sc-if value="{{ termsOpen }}" hint-placeholder-val="{{ true }}">
+      <div style="padding: 0 56px 56px;">
+        <p style="max-width: 72ch; font-size: var(--wgw-fs-h6); line-height: var(--wgw-lh-body);">Dropshipping is fully supported and is our standard model for partners without their own warehousing.</p>
+        <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 36px 48px;">
+          <div style="display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--wgw-border);">
+            <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">Order placement</span>
+            <p style="color: var(--wgw-ink-muted);">Via our B2B platform, live access provided on onboarding.</p>
+          </div>
+          <div style="display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--wgw-border);">
+            <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">Shipping</span>
+            <p style="color: var(--wgw-ink-muted);">Cost is the responsibility of the buyer; delivery typically within 6-8 working days.</p>
+          </div>
+          <div style="display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--wgw-border);">
+            <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">Shipping cost structure</span>
+            <p style="color: var(--wgw-ink-muted);">€13 per box. Flat rate per main item, with larger pieces (e.g. Settee, shipped in 2 boxes) at a double rate.<br></p>
+          </div>
+          <div style="display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--wgw-border);">
+            <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">Tracking</span>
+            <p style="color: var(--wgw-ink-muted);">A tracking number is issued per order for you to share with your customer.</p>
+          </div>
+          <div style="display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--wgw-border);">
+            <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">Payment</span>
+            <p style="color: var(--wgw-ink-muted);">Prepayment for the first 3 orders; standard monthly invoicing thereafter.</p>
+          </div>
+          <div style="display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--wgw-border);">
+            <span class="wgw-eyebrow" style="color: var(--wgw-ink-faint);">Assets</span>
+            <p style="color: var(--wgw-ink-muted);">Full price list, product visuals, and marketing materials provided on onboarding.</p>
+          </div>
+        </div>
+        
+      </div>
+    </sc-if>
+  </section>
+
+  <footer style="max-width: 1440px; margin: 56px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; border-top: 1px solid var(--wgw-border);">
+    <span style="font-size: var(--wgw-fs-sm); color: var(--wgw-ink-faint);">Made for Kids · Designed for Homes</span>
+    <span style="font-size: var(--wgw-fs-sm); color: var(--wgw-ink-faint);">Handmade with love and care in Latvia</span>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;partnerName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Kind Der Stadt&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showSeasonalTags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const SWATCH = {
+  'Biscuit': '#D8C3A5', 'Pink Mousse': '#E9C9C6', 'Brown Sugar': '#8E5A3C',
+  'Peppermint Green': '#BFD3C1', 'Toffee': '#C08B5C', 'Cream White': '#F4EFE6',
+  'Blueberry Blue': '#8E9DBE', 'Marshmallow': '#EDD9D2', 'Guava': '#C97B6A',
+  'Matcha': '#A9B08A', 'Warm Hazel': '#C4A582',
+  'Terrazzo Sand': '#E3D9C6', 'Terrazzo Marble': '#E6E2DA', 'Terrazzo Moss': '#CBD0BC',
+  'Truffle': '#7C6A5C', 'Cream': '#E9E0D7'
+};
+const FABRIC = {
+  'Biscuit': 'assets/f-biscuit.jpg', 'Pink Mousse': 'assets/f-pink-mousse.jpg',
+  'Brown Sugar': 'assets/f-brown-sugar.jpg', 'Peppermint Green': 'assets/f-peppermint-green.jpg',
+  'Toffee': 'assets/f-toffee.jpg', 'Cream White': 'assets/f-cream-white.jpg',
+  'Blueberry Blue': 'assets/f-blueberry-blue.jpg', 'Marshmallow': 'assets/f-marshmallow.jpg',
+  'Guava': 'assets/f-guava.jpg', 'Matcha': 'assets/f-matcha.jpg',
+  'Warm Hazel': 'assets/f-warm-hazel.png', 'Terrazzo Sand': 'assets/f-terrazzo-sand.jpg',
+  'Terrazzo Marble': 'assets/f-terrazzo-marble.jpg', 'Terrazzo Moss': 'assets/f-terrazzo-moss.jpg',
+  'Truffle': 'assets/f-truffle.jpg', 'Cream': 'assets/f-cream.jpg'
+};
+const CORDUROY = ['Blueberry Blue','Toffee','Brown Sugar','Pink Mousse','Peppermint Green','Marshmallow'];
+const TERRAZZOS = ['Terrazzo Sand','Terrazzo Marble','Terrazzo Moss'];
+const byColour = (names, p) => names.reduce((m, k) => (m[k] = p, m), {});
+const PRICES = {
+  'Beanbag Chair': { b2b: 87.62, rrp: 184, byColour: byColour(TERRAZZOS, { b2b: 106.67, rrp: 224 }) },
+  'Bear Beanbag': { b2b: 67.62, rrp: 142 },
+  'Settee': { b2b: 279.52, rrp: 587 },
+  'Moon Chair': { b2b: 120.95, rrp: 254, byColour: byColour(TERRAZZOS, { b2b: 144.76, rrp: 304 }) },
+  'Flip Chair': { b2b: 106.67, rrp: 224 },
+  'Flipster': { b2b: 151.43, rrp: 318 },
+  'Cushions': { b2b: 20.48, rrp: 43, prefix: 'from ' },
+  'Playset': { b2b: 120.95, rrp: 254 },
+  'Square Ottoman': { b2b: 54.29, rrp: 114 },
+  'Rounded Ottoman': { b2b: 51.43, rrp: 108 },
+  'Pouffe': { b2b: 46.67, rrp: 98, byColour: Object.assign(
+    byColour(CORDUROY, { b2b: 41.90, rrp: 88 }), byColour(TERRAZZOS, { b2b: 54.29, rrp: 114 })) },
+  'Momo Chair': { b2b: 177, rrp: 354 },
+  'Club Chair': { b2b: 142, rrp: 284 },
+  'Beanbag Chair Set': { b2b: 141.91, rrp: 298 }
+};
+const eur = v => '\u20AC' + v.toFixed(2).replace(/\.00$/, '');
+
+const BEANBAG_COLOURS = ['Biscuit','Pink Mousse','Brown Sugar','Peppermint Green','Toffee','Cream White','Blueberry Blue','Marshmallow','Guava','Matcha','Warm Hazel','Terrazzo Sand','Terrazzo Marble','Terrazzo Moss'];
+const AUTUMN = ['Marshmallow', 'Brown Sugar', 'Guava'];
+
+const PRODUCTS = [
+  { name: 'Beanbag Chair', photo: 'assets/u-beanbag-chair.png',
+    note: "The catalogue's clear anchor - our #1 seller by a wide margin",
+    colours: BEANBAG_COLOURS },
+  { name: 'Bear Beanbag', photo: 'assets/u-bear-beanbag.jpg',
+    note: 'Character shape, performs especially well as a gift item',
+    colours: ['Biscuit','Cream White','Guava','Matcha','Warm Hazel'] },
+  { name: 'Settee', photo: 'assets/p-settee.jpg',
+    note: 'Modular, bigger-ticket piece - high revenue per unit sold',
+    colours: ['Biscuit','Brown Sugar','Toffee','Cream White','Guava','Matcha','Warm Hazel'] },
+  { name: 'Moon Chair', photo: 'assets/u-moon-chair.jpg',
+    note: 'Compact lounge chair, consistent seller across seasons',
+    colours: ['Biscuit','Cream White','Guava','Brown Sugar','Matcha','Toffee','Terrazzo Sand','Terrazzo Marble','Terrazzo Moss'] },
+  { name: 'Flip Chair', photo: 'assets/u-flip-chair.jpg',
+    note: 'Compact alternative to the Moon Chair',
+    colours: ['Brown Sugar','Pink Mousse','Peppermint Green','Toffee','Blueberry Blue','Marshmallow'] },
+  { name: 'Flipster', photo: 'assets/p-flipster.jpg',
+    note: 'Our modular design signature piece, won the German Design Award',
+    colours: ['Peppermint Green','Biscuit','Pink Mousse','Brown Sugar','Cream White','Guava','Matcha'] },
+  { name: 'Cushions', photo: 'assets/u-cushions.jpg',
+    note: 'High-volume, low-price add-on across many colours and shapes\n',
+    colours: BEANBAG_COLOURS },
+  { name: 'Playset', photo: 'assets/p-playset.jpg',
+    note: 'Good category breadth alongside the core seating range',
+    colours: ['Toffee','Brown Sugar','Peppermint Green','Marshmallow','Blueberry Blue','Pink Mousse'] },
+  { name: 'Square Ottoman', photo: 'assets/p-square-ottoman.jpg',
+    note: 'Steady performer, good for smaller spaces',
+    colours: ['Biscuit','Toffee','Peppermint Green','Pink Mousse','Brown Sugar','Marshmallow','Blueberry Blue','Cream White','Guava','Warm Hazel','Matcha','Terrazzo Marble'] },
+  { name: 'Rounded Ottoman', photo: 'assets/u-rounded-ottoman.jpg',
+    note: 'Consistent seller, softer silhouette than the Square Ottoman',
+    colours: ['Biscuit','Cream White','Guava','Matcha','Warm Hazel'] },
+  { name: 'Pouffe', photo: 'assets/u-pouffe.jpg',
+    note: 'Smaller footprint soft seating, good entry price point',
+    colours: ['Biscuit','Brown Sugar','Cream White','Pink Mousse','Blueberry Blue','Peppermint Green','Toffee','Guava','Matcha','Marshmallow','Terrazzo Marble','Warm Hazel'] },
+  { name: 'Beanbag Chair Set', photo: 'assets/p-beanbag-set.jpg',
+    note: 'Bundled offer, good for larger orders',
+    colours: BEANBAG_COLOURS },
+  { name: 'Momo Chair', photo: 'assets/u-momo-chair.jpg', group: 'teen',
+    note: "Teen's Collection lounge chair in our shaggy Doodle fabric",
+    colours: ['Truffle','Cream','Biscuit'] },
+  { name: 'Club Chair', photo: 'assets/u-club-chair.jpg', group: 'teen',
+    note: "Teen's Collection armchair, generous seat with a low back",
+    colours: ['Brown Sugar','Toffee','Biscuit','Warm Hazel'] }
+];
+
+class Component extends DCLogic {
+  state = { selected: 0, termsOpen: false };
+
+  renderVals() {
+    const i = this.state.selected;
+    const sel = PRODUCTS[i];
+    const showTags = this.props.showSeasonalTags ?? true;
+    const n = sel.colours.length;
+
+    const isTeen = sel.group === 'teen';
+    const price = PRICES[sel.name];
+    const kidRank = PRODUCTS.filter(p => p.group !== 'teen').indexOf(sel) + 1;
+    const row = (p, k, label) => ({
+      name: p.name,
+      rankLabel: label,
+      bg: k === i ? 'var(--wgw-dark-gray)' : 'transparent',
+      fg: k === i ? 'var(--wgw-white)' : 'var(--wgw-dark-gray)',
+      metaFg: k === i ? 'rgba(255,255,255,0.62)' : 'var(--wgw-ink-faint)',
+      select: () => this.setState({ selected: k })
+    });
+    let kidN = 0;
+
+    return {
+      partnerName: this.props.partnerName ?? 'Kind Der Stadt',
+      teenProducts: PRODUCTS.map((p, k) => [p, k]).filter(e => e[0].group === 'teen')
+        .map(e => row(e[0], e[1], '—')),
+      kidProducts: PRODUCTS.map((p, k) => [p, k]).filter(e => e[0].group !== 'teen')
+        .map(e => row(e[0], e[1], String(++kidN).padStart(2, '0'))),
+      sel: {
+        name: sel.name,
+        photoUrl: 'url("' + sel.photo + '")',
+        note: sel.note,
+        rankLine: isTeen ? "Teen's Collection · New" : "No. " + kidRank + " in the Kid's range",
+        colourCount: n ? n + ' colourways' : '',
+        b2b: price ? (price.prefix || '') + eur(price.b2b) : '',
+        rrp: price ? (price.prefix || '') + eur(price.rrp) : ''
+      },
+      hasPrice: !!price,
+      hasColours: n > 0,
+      noColours: n === 0,
+      colours: sel.colours.map((name, k) => ({
+        name,
+        rank: String(k + 1).padStart(2, '0'),
+        hex: SWATCH[name] || 'var(--wgw-surface-warm)',
+        fabric: FABRIC[name] ? 'url("' + FABRIC[name] + '")' : 'none',
+        priceNote: price && price.byColour && price.byColour[name]
+          ? eur(price.byColour[name].b2b) + ' / ' + eur(price.byColour[name].rrp) : '',
+        tag: showTags && AUTUMN.indexOf(name) !== -1 ? 'Autumn' : ''
+      })),
+      termsOpen: this.state.termsOpen,
+      termsRotate: this.state.termsOpen ? 'rotate(45deg)' : 'rotate(0deg)',
+      toggleTerms: () => this.setState(s => ({ termsOpen: !s.termsOpen }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>
